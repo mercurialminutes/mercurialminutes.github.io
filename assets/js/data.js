@@ -5,6 +5,11 @@ window.SITE_DATA = {
   years: [2026, 2025, 2024, 2023, 2022, 2021, 2020],
   highlights: [
     {
+      title: "One must imagine Zero happy",
+      url: "one-must-imagine-zero-happy.html",
+      year: 2026,
+    },
+    {
       title: "Glitched Encounters: Truly Random Generative Image as an ESP Transmission Conduit",
       url: "glitched.html",
       year: 2025,

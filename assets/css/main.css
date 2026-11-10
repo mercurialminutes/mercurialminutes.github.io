@@ -882,12 +882,194 @@ body.is-essay {
   border: 0.5px solid rgba(42, 42, 46, 0.18);
 }
 
+.essay.essay-long {
+  width: min(46rem, calc(100vw - 2rem));
+}
+
+.essay-body h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 2rem 0 0.7rem;
+}
+
+.essay-body .lead,
+.essay-body .epigraph {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.essay-body .epigraph {
+  margin-top: 0;
+}
+
+.essay-body .prompt {
+  margin: 0 0 1rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 2px solid var(--chrome-3);
+  color: var(--ink);
+}
+
+.essay-body code {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+.essay-body .formula {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0.4rem 0 1rem;
+  overflow-x: auto;
+}
+
+.essay-body .note {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.45);
+  border: 0.5px solid var(--line);
+  font-size: 0.98rem;
+}
+
+.essay-body .table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.1rem;
+}
+
+.essay-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.essay-body th,
+.essay-body td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.55rem;
+  border: 0.5px solid var(--line);
+}
+
+.essay-body th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.essay-body figure {
+  margin: 1.35rem 0 1.1rem;
+}
+
+.essay-body figure img {
+  margin: 0;
+}
+
+.essay-body figcaption {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--mute);
+}
+
+.essay-body .fn {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.65em;
+  line-height: 0;
+  margin-left: 0.12em;
+}
+
+.essay-body .fn a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.essay-body .fn a:hover,
+.essay-body .fn a:focus-visible {
+  color: var(--ink);
+}
+
+.essay-body .footnotes {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.essay-body .footnotes ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.essay-body .footnotes li {
+  margin: 0 0 0.4rem;
+}
+
+.essay-body .footnotes a {
+  color: var(--ink);
+}
+
+/* Margin notes: one glass box per footnote, lined up with its marker. */
+.sidenote {
+  display: none;
+}
+
+@media (min-width: 1320px) {
+  .essay.essay-long {
+    position: relative;
+  }
+
+  .sidenote {
+    display: block;
+    visibility: hidden;
+    position: absolute;
+    left: calc(100% + 1.15rem);
+    width: 15.5rem;
+    z-index: 2;
+    margin: 0;
+    padding: 0.55rem 0.7rem 0.65rem;
+    border: 0.5px solid transparent;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--node-fill), var(--node-fill)) padding-box,
+      var(--node-border) border-box;
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    box-shadow: 0 12px 40px rgba(30, 30, 40, 0.06);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .sidenote.is-placed {
+    visibility: visible;
+  }
+
+  .sidenote-num {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--mute);
+  }
+
+  .sidenote a {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 640px) {
   .essay-stage {
     padding: 1.25rem 0.55rem 2.5rem;
   }
 
-  .essay {
+  .essay,
+  .essay.essay-long {
     width: calc(100vw - 1rem);
     padding: 1rem 0.85rem 1.25rem;
   }
