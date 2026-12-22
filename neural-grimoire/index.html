@@ -32,7 +32,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#030102;color:#fff;fon
 <button type="button" data-model="Tulu-3-8B">Tulu</button>
 <button type="button" data-model="Talkie-1930">Talkie</button>
 <button type="button" data-model="OLMo-3-7B">OLMo</button>
-<button type="button" id="shuffle" aria-pressed="false">Shuffle</button>
 <input id="q" type="search" placeholder="Name" aria-label="Name">
 <span id="n">392</span>
 <button type="button" id="about-btn" aria-expanded="false" aria-controls="about">About</button>
@@ -867,44 +866,25 @@ const input = document.getElementById("q");
 const figures = document.querySelectorAll("figure");
 const n = document.getElementById("n");
 let model = "all";
-let picked = null;
-const shuffleBtn = document.getElementById("shuffle");
-function matches(el) {
-  const q = input.value.trim().toLowerCase();
-  const okModel = model === "all" || el.dataset.model === model;
-  const okQ = !q || (el.dataset.q || "").includes(q);
-  return okModel && okQ;
-}
 function apply() {
+  const q = input.value.trim().toLowerCase();
   let shown = 0;
   figures.forEach((el) => {
-    const hide = !matches(el) || (picked && !picked.has(el));
+    const okModel = model === "all" || el.dataset.model === model;
+    const okQ = !q || (el.dataset.q || "").includes(q);
+    const hide = !(okModel && okQ);
     el.classList.toggle("is-hidden", hide);
     if (!hide) shown += 1;
   });
   n.textContent = String(shown);
-  shuffleBtn.setAttribute("aria-pressed", picked ? "true" : "false");
-}
-function shuffle() {
-  const pool = Array.from(figures).filter(matches);
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = pool[i];
-    pool[i] = pool[j];
-    pool[j] = tmp;
-  }
-  picked = new Set(pool.slice(0, 5));
-  apply();
 }
 buttons.forEach((btn) => {
   btn.addEventListener("click", () => {
     model = btn.dataset.model;
-    picked = null;
     buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
     apply();
   });
 });
-shuffleBtn.addEventListener("click", shuffle);
 input.addEventListener("input", apply);
 const aboutBtn = document.getElementById("about-btn");
 const about = document.getElementById("about");
